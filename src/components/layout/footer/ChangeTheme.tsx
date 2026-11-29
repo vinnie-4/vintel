@@ -4,15 +4,15 @@ import { LegacyThemeDarkIcon, LegacyThemeLightIcon } from '@deriv/quill-icons/Le
 import { useTranslations } from '@deriv-com/translations';
 import { Tooltip } from '@deriv-com/ui';
 
-const ChangeTheme = observer(() => {
+const ChangeTheme = observer(({ className = 'app-footer__icon' }: { className?: string }) => {
     const { is_dark_mode_on, toggleTheme } = useThemeSwitcher();
     const { localize } = useTranslations();
 
     return (
         <Tooltip
             as='button'
-            className='app-footer__icon'
-            tooltipContent={localize('Change theme')}
+            className={className}
+            tooltipContent={localize(is_dark_mode_on ? 'Switch to light mode' : 'Switch to dark mode')}
             onClick={toggleTheme}
         >
             {!is_dark_mode_on ? <LegacyThemeLightIcon iconSize='xs' /> : <LegacyThemeDarkIcon iconSize='xs' />}
