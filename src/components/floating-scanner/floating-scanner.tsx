@@ -18,13 +18,13 @@ const FloatingScanner = () => {
             <button
                 type='button'
                 className='floating-scanner-trigger'
+                aria-label='Open AI Scanner'
+                title='AI Scanner'
                 aria-haspopup='dialog'
                 aria-expanded={isOpen}
                 onClick={() => setIsOpen(true)}
             >
-                <span className='floating-scanner-trigger__pulse' aria-hidden='true' />
                 <span className='floating-scanner-trigger__spark' aria-hidden='true'>✦</span>
-                <span>AI Scanner</span>
             </button>
 
             {isOpen && (
@@ -63,13 +63,12 @@ const FloatingScanner = () => {
                             </div>
                             <h3>Your scanner space</h3>
                             <p>
-                                This floating panel is a visual shell. Live market analysis,
-                                trading signals, strategy loading and trade execution are not
-                                enabled in this preview.
+                                This is a demo interface. It does not generate trading signals,
+                                recommend contracts, load trading strategies, or execute trades.
                             </p>
                             <div className='floating-scanner-dialog__status'>
                                 <span aria-hidden='true' />
-                                Interface preview
+                                Demo interface
                             </div>
                         </div>
                     </section>
