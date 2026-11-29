@@ -29,7 +29,7 @@ function sendError(res: ApiResponse, status: number, error: string, description:
   res.status(status).json({ error, error_description: description });
 }
 
-export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
+async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -180,3 +180,8 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     sendError(res, 500, 'oauth_handler_failed', 'The Deriv token service encountered an unexpected error. Check the Vercel function logs.');
   }
 }
+
+// Vercel currently loads this function as CommonJS (the repository has no
+// root package.json "type": "module"). Export using CommonJS so Node can
+// execute the handler instead of failing on an untransformed `export` token.
+module.exports = handler;
