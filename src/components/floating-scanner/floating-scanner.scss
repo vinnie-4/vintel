@@ -1,0 +1,194 @@
+.floating-scanner-trigger {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9990;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 0 18px;
+    border: 1px solid rgb(75 155 255 / 45%);
+    border-radius: 999px;
+    color: #fff;
+    background: linear-gradient(135deg, #1769d2, #5144c8);
+    box-shadow: 0 8px 28px rgb(25 88 190 / 35%);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.floating-scanner-trigger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 11px 32px rgb(25 88 190 / 42%);
+}
+
+.floating-scanner-trigger__pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8ce8ff;
+    box-shadow: 0 0 0 4px rgb(140 232 255 / 16%);
+}
+
+.floating-scanner-trigger__spark {
+    font-size: 17px;
+}
+
+.floating-scanner-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9991;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgb(5 10 22 / 68%);
+    backdrop-filter: blur(5px);
+}
+
+.floating-scanner-dialog {
+    width: min(100%, 440px);
+    overflow: hidden;
+    border: 1px solid var(--border-normal, #d9dce5);
+    border-radius: 20px;
+    color: var(--text-general, #202431);
+    background: var(--general-main-1, #fff);
+    box-shadow: 0 24px 80px rgb(0 0 0 / 30%);
+}
+
+.floating-scanner-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border-normal, #e5e7eb);
+}
+
+.floating-scanner-dialog__identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.floating-scanner-dialog__icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 13px;
+    color: #fff;
+    background: linear-gradient(135deg, #1769d2, #5144c8);
+    font-size: 22px;
+}
+
+.floating-scanner-dialog__identity h2 {
+    margin: 0;
+    color: inherit;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.floating-scanner-dialog__identity p {
+    margin: 3px 0 0;
+    color: var(--text-less-prominent, #737987);
+    font-size: 12px;
+}
+
+.floating-scanner-dialog__close {
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: 10px;
+    color: var(--text-general, #202431);
+    background: var(--general-section-1, #f2f4f8);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.floating-scanner-dialog__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 28px 32px;
+    text-align: center;
+}
+
+.floating-scanner-dialog__orb {
+    display: grid;
+    width: 76px;
+    height: 76px;
+    place-items: center;
+    margin-bottom: 18px;
+    border: 1px solid rgb(68 139 238 / 30%);
+    border-radius: 24px;
+    color: #4d8eea;
+    background: linear-gradient(145deg, rgb(71 145 246 / 16%), rgb(111 85 222 / 12%));
+    box-shadow: 0 0 34px rgb(65 125 220 / 12%);
+    font-size: 34px;
+}
+
+.floating-scanner-dialog__body h3 {
+    margin: 0 0 9px;
+    color: inherit;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.floating-scanner-dialog__body p {
+    max-width: 330px;
+    margin: 0;
+    color: var(--text-less-prominent, #737987);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.floating-scanner-dialog__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-normal, #e5e7eb);
+    border-radius: 999px;
+    color: var(--text-general, #454b59);
+    background: var(--general-section-1, #f6f7f9);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.floating-scanner-dialog__status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5797e9;
+}
+
+@media (max-width: 600px) {
+    .floating-scanner-trigger {
+        right: 14px;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        min-height: 46px;
+        padding: 0 15px;
+    }
+
+    .floating-scanner-backdrop {
+        padding: 14px;
+    }
+
+    .floating-scanner-dialog {
+        border-radius: 17px;
+    }
+
+    .floating-scanner-dialog__body {
+        padding: 26px 20px 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-scanner-trigger {
+        transition: none;
+    }
+}
