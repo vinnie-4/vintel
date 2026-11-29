@@ -47,8 +47,8 @@
     }
 
     &__logo-text {
-        color: var(--text-general);
-        font-weight: 700;
+        color: #0b1f3a;
+        font-weight: 800;
         font-size: 1.4rem;
         white-space: nowrap;
         overflow: hidden;
@@ -58,9 +58,10 @@
 
     &__logo-subtitle {
         margin-top: 0.2rem;
-        color: var(--text-general);
+        color: #0b1f3a;
         font-size: 0.9rem;
-        font-weight: 400;
+        font-weight: 600;
+        font-style: italic;
         white-space: nowrap;
         line-height: 1;
     }
