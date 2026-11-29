@@ -9,7 +9,7 @@ import { useStore } from '@/hooks/useStore';
 import { isDemoAccount } from '@/utils/account-helpers';
 import { Localize } from '@deriv-com/translations';
 import { LegacyLogout1pxIcon } from '@deriv/quill-icons/Legacy';
-import { DerivLightAccountIcon, DerivLightDemoAccountIcon } from '@deriv/quill-icons/Illustration';
+import { AccountsDerivAccountLightIcon } from '@deriv/quill-icons/Accounts';
 import { TAccountSwitcher } from './common/types';
 import AccountInfoWrapper from './account-info-wrapper';
 import './account-switcher.scss';
@@ -95,11 +95,7 @@ const AccountSwitcher = observer(({ activeAccount, onLogout }: TAccountSwitcher)
                     }}
                 >
                     <span className='acc-info__id' aria-hidden='true'>
-                        {isVirtual ? (
-                            <DerivLightDemoAccountIcon className='acc-info__account-icon' alt='' />
-                        ) : (
-                            <DerivLightAccountIcon className='acc-info__account-icon' alt='' />
-                        )}
+                        <AccountsDerivAccountLightIcon className='acc-info__account-icon' iconSize='lg' aria-hidden='true' />
                     </span>
                     <div className='acc-info__content'>
                         <div className='acc-info__account-type-header'>
@@ -168,11 +164,7 @@ const AccountSwitcher = observer(({ activeAccount, onLogout }: TAccountSwitcher)
                             }}
                         >
                             <div className='acc-dropdown__account-heading'>
-                                {account.isVirtual ? (
-                                    <DerivLightDemoAccountIcon className='acc-dropdown__account-icon' alt='' />
-                                ) : (
-                                    <DerivLightAccountIcon className='acc-dropdown__account-icon' alt='' />
-                                )}
+                                <AccountsDerivAccountLightIcon className='acc-dropdown__account-icon' iconSize='lg' aria-hidden='true' />
                                 <Text
                                     size='xxxs'
                                     className={classNames('acc-dropdown__account-type', {
