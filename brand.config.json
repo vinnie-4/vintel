@@ -79,7 +79,7 @@
         "css_variable_prefix": "--brand"
     },
     "platform": {
-        "name": "Vinteltool",
+        "name": "OptaFX",
         "i18n": {
             "default_language": "EN"
         },
