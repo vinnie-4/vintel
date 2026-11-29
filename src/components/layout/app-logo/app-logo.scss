@@ -2,7 +2,8 @@
     &__logo {
         padding-inline-start: 1.6rem;
         padding-inline-end: 1.6rem;
-        height: 32px;
+        min-height: 36px;
+        height: auto;
         display: flex;
         align-items: center;
         text-decoration: none;
@@ -13,6 +14,16 @@
         display: flex;
         align-items: center;
         min-width: 0;
+    }
+
+    &__logo-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        min-width: 0;
+        margin-left: 1rem;
+        line-height: 1.15;
     }
 
     &__logo-img {
@@ -36,14 +47,27 @@
     }
 
     &__logo-text {
-        margin-left: 1.2rem;
         color: var(--text-general);
-        font-weight: 600;
-        font-size: 1.8rem;
+        font-weight: 700;
+        font-size: 1.4rem;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
         max-width: 220px;
+    }
+
+    &__logo-subtitle {
+        margin-top: 0.2rem;
+        color: var(--text-general);
+        font-size: 0.9rem;
+        font-weight: 400;
+        white-space: nowrap;
+        line-height: 1;
+    }
+
+    &__logo-provider {
+        color: #e31b4b;
+        font-weight: 700;
     }
 
     // On mobile/Android keep the brand name visible beside the logo.
@@ -53,17 +77,29 @@
             padding-inline-end: 0.8rem;
         }
 
+        .app-header__logo-copy {
+            margin-left: 0.6rem;
+        }
+
         .app-header__logo-text {
             display: block;
-            margin-left: 0.6rem;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             max-width: 120px;
+        }
+
+        .app-header__logo-subtitle {
+            font-size: 0.8rem;
         }
     }
 }
 
 // The same mark inside the mobile drawer header shows the app name (the header's
 // --mobile rule hides it, but the drawer has room) and can use the full available width.
+.mobile-menu__header .app-header__logo-copy {
+    display: flex;
+    max-width: 180px;
+}
+
 .mobile-menu__header .app-header__logo-text {
     display: block;
     max-width: 180px;
