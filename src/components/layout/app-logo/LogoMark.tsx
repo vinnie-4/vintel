@@ -67,7 +67,14 @@ export const LogoMark = ({ height = 32 }: TLogoMarkProps) => {
                     {badgeLetter}
                 </span>
             )}
-            {showName && <span className='app-header__logo-text'>{appName}</span>}
+            {showName && (
+                <span className='app-header__logo-copy'>
+                    <span className='app-header__logo-text'>{appName}</span>
+                    <span className='app-header__logo-subtitle'>
+                        Powered by <span className='app-header__logo-provider'>Deriv</span>
+                    </span>
+                </span>
+            )}
         </span>
     );
 };
