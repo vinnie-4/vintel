@@ -815,3 +815,32 @@
         opacity: 0.5;
     }
 }
+
+
+/* Official Deriv account illustrations for real and demo identities. */
+.acc-info__account-icon {
+    display: block;
+    width: 2.8rem;
+    height: 2.8rem;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.acc-dropdown__account-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 2.8rem;
+}
+
+.acc-dropdown__account-icon {
+    display: block;
+    width: 2.4rem;
+    height: 2.4rem;
+    object-fit: contain;
+    flex: 0 0 auto;
+}
+
+.acc-dropdown__account-heading .acc-dropdown__account-type {
+    margin: 0;
+}
