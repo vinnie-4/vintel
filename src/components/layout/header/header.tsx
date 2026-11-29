@@ -240,8 +240,8 @@ const AppHeader = observer(() => {
             >
                 <Wrapper variant='left'>
                     <MobileMenu onLogout={handleLogout} />
-                    {isDesktop && <ChangeTheme className='app-header__theme-toggle' />}
                     <AppLogo />
+                    {isDesktop && <ChangeTheme className='app-header__theme-toggle' />}
                     {isDesktop ? <MenuItems /> : renderAccountSection('left')}
                 </Wrapper>
                 <Wrapper variant='right'>
