@@ -817,12 +817,13 @@
 }
 
 
-/* Official Deriv account illustrations for real and demo identities. */
+
+/* Deriv's current Accounts icon set uses one Deriv account mark for both
+   real and demo trading accounts; the account label identifies the mode. */
 .acc-info__account-icon {
     display: block;
     width: 2.8rem;
     height: 2.8rem;
-    object-fit: contain;
     flex: 0 0 auto;
 }
 
@@ -837,7 +838,6 @@
     display: block;
     width: 2.4rem;
     height: 2.4rem;
-    object-fit: contain;
     flex: 0 0 auto;
 }
 
