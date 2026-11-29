@@ -46,9 +46,7 @@
         max-width: 220px;
     }
 
-    // On mobile the mark sits next to the hamburger and the account section, so
-    // tighten the padding and show the logo only — the app name is desktop-only
-    // here to avoid crowding. (The mobile drawer header still shows the name.)
+    // On mobile/Android keep the brand name visible beside the logo.
     &--mobile {
         .app-header__logo {
             padding-inline-start: 0.8rem;
@@ -56,7 +54,10 @@
         }
 
         .app-header__logo-text {
-            display: none;
+            display: block;
+            margin-left: 0.6rem;
+            font-size: 1.5rem;
+            max-width: 120px;
         }
     }
 }
