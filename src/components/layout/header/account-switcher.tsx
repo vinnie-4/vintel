@@ -9,6 +9,7 @@ import { useStore } from '@/hooks/useStore';
 import { isDemoAccount } from '@/utils/account-helpers';
 import { Localize } from '@deriv-com/translations';
 import { LegacyLogout1pxIcon } from '@deriv/quill-icons/Legacy';
+import { DerivLightAccountIcon, DerivLightDemoAccountIcon } from '@deriv/quill-icons/Illustration';
 import { TAccountSwitcher } from './common/types';
 import AccountInfoWrapper from './account-info-wrapper';
 import './account-switcher.scss';
@@ -93,7 +94,13 @@ const AccountSwitcher = observer(({ activeAccount, onLogout }: TAccountSwitcher)
                         }
                     }}
                 >
-                    <span className='acc-info__id' aria-hidden='true'></span>
+                    <span className='acc-info__id' aria-hidden='true'>
+                        {isVirtual ? (
+                            <DerivLightDemoAccountIcon className='acc-info__account-icon' alt='' />
+                        ) : (
+                            <DerivLightAccountIcon className='acc-info__account-icon' alt='' />
+                        )}
+                    </span>
                     <div className='acc-info__content'>
                         <div className='acc-info__account-type-header'>
                             <Text as='p' size='xs' className='acc-info__account-type'>
@@ -160,18 +167,25 @@ const AccountSwitcher = observer(({ activeAccount, onLogout }: TAccountSwitcher)
                                 }
                             }}
                         >
-                            <Text
-                                size='xxxs'
-                                className={classNames('acc-dropdown__account-type', {
-                                    'acc-dropdown__account-type--virtual': account.isVirtual,
-                                })}
-                            >
+                            <div className='acc-dropdown__account-heading'>
                                 {account.isVirtual ? (
-                                    <Localize i18n_default_text='Demo account' />
+                                    <DerivLightDemoAccountIcon className='acc-dropdown__account-icon' alt='' />
                                 ) : (
-                                    <Localize i18n_default_text='Real account' />
+                                    <DerivLightAccountIcon className='acc-dropdown__account-icon' alt='' />
                                 )}
-                            </Text>
+                                <Text
+                                    size='xxxs'
+                                    className={classNames('acc-dropdown__account-type', {
+                                        'acc-dropdown__account-type--virtual': account.isVirtual,
+                                    })}
+                                >
+                                    {account.isVirtual ? (
+                                        <Localize i18n_default_text='Demo account' />
+                                    ) : (
+                                        <Localize i18n_default_text='Real account' />
+                                    )}
+                                </Text>
+                            </div>
                             <Text size='xs' weight='bold' className='acc-dropdown__balance'>
                                 {account.currency ? (
                                     `${account.balance} ${getCurrencyDisplayCode(account.currency)}`
