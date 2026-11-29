@@ -79,7 +79,7 @@
         "css_variable_prefix": "--brand"
     },
     "platform": {
-        "name": "OptaFX",
+        "name": "optafx.site",
         "i18n": {
             "default_language": "EN"
         },
