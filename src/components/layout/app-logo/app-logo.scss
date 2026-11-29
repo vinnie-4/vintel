@@ -47,7 +47,7 @@
     }
 
     &__logo-text {
-        color: #0b1f3a;
+        color: var(--text-prominent, #0b1f3a);
         font-weight: 800;
         font-size: 1.4rem;
         white-space: nowrap;
@@ -58,7 +58,7 @@
 
     &__logo-subtitle {
         margin-top: 0.2rem;
-        color: #0b1f3a;
+        color: var(--text-general, var(--text-prominent, #0b1f3a));
         font-size: 0.9rem;
         font-weight: 600;
         font-style: italic;
@@ -104,4 +104,39 @@
 .mobile-menu__header .app-header__logo-text {
     display: block;
     max-width: 180px;
+}
+
+
+/* Theme-aware brand contrast: keep the complete brand lockup readable in both
+   palettes instead of pinning its text to navy on a dark header. */
+.app-header {
+    &__logo-text {
+        color: var(--text-prominent, #0b1f3a);
+    }
+
+    &__logo-subtitle {
+        color: var(--text-general, var(--text-prominent, #0b1f3a));
+    }
+
+    &__logo-provider {
+        color: #e31b4b;
+    }
+}
+
+[data-theme='dark'],
+.theme--dark,
+.dark {
+    .app-header {
+        &__logo-text {
+            color: #f5f7fb;
+        }
+
+        &__logo-subtitle {
+            color: #d5dbe5;
+        }
+
+        &__logo-provider {
+            color: #ff6688;
+        }
+    }
 }
