@@ -14,7 +14,6 @@ import { AppLogo } from '../app-logo';
 import ChangeTheme from '../footer/ChangeTheme';
 import AccountSwitcher from './account-switcher';
 import MenuItems from './menu-items';
-import MobileMenu from './mobile-menu';
 import './header.scss';
 
 const AppHeader = observer(() => {
@@ -140,7 +139,7 @@ const AppHeader = observer(() => {
                     return (
                         <div className='auth-actions'>
                             <div className='account-info'>
-                                <AccountSwitcher activeAccount={activeAccount} />
+                                <AccountSwitcher activeAccount={activeAccount} onLogout={handleLogout} />
                             </div>
                         </div>
                     );
@@ -239,9 +238,8 @@ const AppHeader = observer(() => {
                 })}
             >
                 <Wrapper variant='left'>
-                    <MobileMenu onLogout={handleLogout} />
                     <AppLogo />
-                    {isDesktop && <ChangeTheme className='app-header__theme-toggle' />}
+                    <ChangeTheme className='app-header__theme-toggle' />
                     {isDesktop ? <MenuItems /> : renderAccountSection('left')}
                 </Wrapper>
                 <Wrapper variant='right'>

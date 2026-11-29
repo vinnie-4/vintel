@@ -786,3 +786,32 @@
         }
     }
 }
+
+
+/* Logout is part of the account-balance dropdown on desktop and mobile. */
+.acc-dropdown__logout {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1.2rem 1.6rem;
+    border-top: 1px solid var(--general-section-1);
+    background: var(--general-main-2);
+    color: var(--text-prominent);
+    text-align: left;
+    cursor: pointer;
+
+    svg {
+        width: 1.6rem;
+        height: 1.6rem;
+    }
+
+    &:hover:not(:disabled) {
+        background: var(--state-hover);
+    }
+
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+}
