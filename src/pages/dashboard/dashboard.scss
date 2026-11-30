@@ -34,7 +34,7 @@
     .run-panel__container {
         height: var(--tab-content-height) !important;
         @include desktop-screen {
-            top: 11.4rem !important; // Keep the desktop Run/Transactions drawer clear of the main tabs.
+            top: 13.2rem !important; // Align the full desktop Transactions drawer below the main tabs and with the workspace content.
         }
         position: sticky;
         transform: translateX(var(--translate-panel-ltr));
@@ -477,54 +477,94 @@
 }
 
 
-// Raised, colorful dashboard action icons — shared by desktop and mobile layouts.
+// Distinct dashboard action tiles: layered color, inset detailing and a custom halo per action.
 .tab__dashboard__table__images {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     min-width: 8rem;
     min-height: 8rem;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow:
-        0 8px 16px rgba(4, 18, 45, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.48),
-        inset 0 -3px 0 rgba(0, 0, 0, 0.12);
-    transition: transform 180ms ease, box-shadow 180ms ease;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 1.6rem;
+    box-shadow: 0 9px 18px rgba(4, 18, 45, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+
+    &::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        width: 5.8rem;
+        height: 5.8rem;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        border-radius: 1.8rem;
+        transform: rotate(-18deg);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.025));
+        box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        width: 1rem;
+        height: 1rem;
+        top: 0.9rem;
+        right: 0.9rem;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: 0 0 0 0.45rem rgba(255, 255, 255, 0.13);
+    }
 
     svg {
-        filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.22));
+        filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.2));
+        transform: translateY(-1px);
+    }
+
+    &:hover {
+        transform: translateY(-3px);
+        filter: saturate(1.08);
+        box-shadow: 0 14px 22px rgba(4, 18, 45, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.62);
     }
 
     &:active {
-        transform: translateY(2px);
-        box-shadow:
-            0 3px 8px rgba(4, 18, 45, 0.2),
-            inset 0 1px 0 rgba(255, 255, 255, 0.38);
+        transform: translateY(1px) scale(0.98);
+        box-shadow: 0 3px 8px rgba(4, 18, 45, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.38);
     }
 
     &--my-computer {
-        background: linear-gradient(145deg, #65d7ff 0%, #2876dc 58%, #17458f 100%);
+        background: radial-gradient(circle at 18% 15%, #a7f0ff 0, transparent 38%), linear-gradient(135deg, #167fae, #1747a1);
     }
 
     &--google-drive {
-        background: linear-gradient(145deg, #fff0a6 0%, #65c995 52%, #2785bd 100%);
+        background: radial-gradient(circle at 18% 15%, #fff4bd 0, transparent 38%), linear-gradient(135deg, #24a878, #176fa8);
     }
 
     &--bot-builder {
-        background: linear-gradient(145deg, #b5a2ff 0%, #6857dc 55%, #342b91 100%);
+        background: radial-gradient(circle at 18% 15%, #e3d7ff 0, transparent 38%), linear-gradient(135deg, #7652d8, #302879);
     }
 
     &--quick-strategy {
-        background: linear-gradient(145deg, #ffd18a 0%, #ff8a55 54%, #d94b65 100%);
+        background: radial-gradient(circle at 18% 15%, #ffe4a9 0, transparent 38%), linear-gradient(135deg, #f28b35, #c53d65);
     }
 
     @include mobile-or-tablet-screen {
         min-width: 6.4rem;
         min-height: 6.4rem;
         border-radius: 1.2rem;
-        box-shadow:
-            0 6px 12px rgba(4, 18, 45, 0.2),
-            inset 0 1px 0 rgba(255, 255, 255, 0.42),
-            inset 0 -2px 0 rgba(0, 0, 0, 0.12);
+
+        &::before {
+            width: 4.8rem;
+            height: 4.8rem;
+        }
+
+        &::after {
+            width: 0.7rem;
+            height: 0.7rem;
+            top: 0.7rem;
+            right: 0.7rem;
+        }
     }
 }
