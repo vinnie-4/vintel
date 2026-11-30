@@ -5,9 +5,6 @@ import brandConfig from '@/../brand.config.json';
 import { useApiBase } from '@/hooks/useApiBase';
 import useModalManager from '@/hooks/useModalManager';
 import { getActiveTabUrl } from '@/utils/getActiveTabUrl';
-import { DBOT_TABS } from '@/constants/bot-contents';
-import { useStore } from '@/hooks/useStore';
-import RunStrategy from '@/pages/dashboard/run-strategy';
 // [AI]
 import { OFFERED_LANGUAGES } from '@/utils/offered-languages';
 // [/AI]
@@ -22,8 +19,6 @@ import ServerTime from './ServerTime';
 import './footer.scss';
 
 const Footer = () => {
-    const { dashboard } = useStore();
-    const show_run_strategy = [DBOT_TABS.BOT_BUILDER, DBOT_TABS.CHART].includes(dashboard.active_tab);
     const { currentLang = 'EN', localize, switchLanguage } = useTranslations();
     const { hideModal, isModalOpenFor, showModal } = useModalManager();
     const { isAuthorized } = useApiBase();
@@ -56,7 +51,6 @@ const Footer = () => {
             <ServerTime />
             <div className='app-footer__vertical-line' />
             <NetworkStatus />
-            {show_run_strategy && <RunStrategy />}
 
             {/* [AI] Only show language modal if language settings are enabled */}
             {enableLanguageSettings && isModalOpenFor('DesktopLanguagesModal') && (
