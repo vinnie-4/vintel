@@ -129,7 +129,7 @@ const Cards = observer(({ is_mobile, has_dashboard_strategies }: TCardProps) => 
                                 })}
                             >
                                 <div
-                                    className={classNames('tab__dashboard__table__images', {
+                                    className={classNames('tab__dashboard__table__images', `tab__dashboard__table__images--${id}`, {
                                         'tab__dashboard__table__images--minimized': has_dashboard_strategies,
                                     })}
                                     width='8rem'
