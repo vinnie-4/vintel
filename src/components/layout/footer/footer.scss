@@ -112,3 +112,22 @@
         opacity: 0.2;
     }
 }
+
+
+/* Keep the desktop bot Run/Stop control on the same baseline as footer utilities. */
+.app-footer {
+    .toolbar__section[data-testid='dt_run_strategy'] {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 1 35rem;
+        width: 35rem;
+        min-width: 24rem;
+        height: 3.2rem;
+        margin-inline-end: auto;
+    }
+
+    .toolbar__animation {
+        width: 100%;
+    }
+}
