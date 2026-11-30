@@ -33,7 +33,9 @@
 
     .run-panel__container {
         height: var(--tab-content-height) !important;
-        top: 11.4rem !important; // Keep the Run/Transactions drawer clear of the main tabs.
+        @include desktop-screen {
+            top: 11.4rem !important; // Keep the desktop Run/Transactions drawer clear of the main tabs.
+        }
         position: sticky;
         transform: translateX(var(--translate-panel-ltr));
         transition: all 0.4s;
