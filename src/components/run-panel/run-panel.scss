@@ -12,6 +12,15 @@
         width: 36.6rem !important;
         right: 0;
 
+        @media (min-width: 1025px) {
+            position: fixed;
+            top: auto !important;
+            bottom: 0;
+            left: 50%;
+            right: auto;
+            transform: translateX(-50%);
+        }
+
         &--mobile {
             position: absolute;
             top: 0;
