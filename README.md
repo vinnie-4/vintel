@@ -1,133 +1,187 @@
-# Deriv Trading Bot
+# Vintel Tool — Trading DBot Structure
 
-A self-hosted, visual trading-bot builder on the Deriv WebSocket API. Drag-and-drop
-strategy building with Blockly, an interactive SmartCharts chart, automated strategy
-execution, and dashboard/tutorials.
-
-> **Note:** Unlike the other templates in this repo (Rise/Fall, Accumulators, Digits)
-> which are **Next.js** apps, the bot is a **[Rsbuild](https://rsbuild.dev) + React
-> Router** single-page app. The commands, build output, and environment variables
-> below differ accordingly.
-
-## Prerequisites
-
-- Node.js 22.12 or later
-
-## Step 1: Register Your App ID
-
-1. Sign in to [Deriv Developers](https://developers.deriv.com/dashboard/) and register a **new OAuth 2.0 application**. Legacy App IDs are not compatible with the new Deriv APIs.
-2. Select the `trade` scope (and any additional scopes your app actually needs). Copy the new registered App ID.
-3. Register the exact callback origin used by this app (for example `https://your-domain.com`; local development may use `http://localhost:4003`). The URL must match exactly, including scheme, host, port, and path.
-
-## Step 2: Configure `.env`
-
-Copy `.env.example` to `.env` and fill in your values:
-
-```bash
-cp .env.example .env
+```text
+vintel/
+├── api/
+│   └── deriv/
+│       └── oauth/
+│           └── token.ts
+├── public/
+│   └── assets/
+│       ├── icons/
+│       └── images/
+├── src/
+│   ├── pages/
+│   │   └── bot-builder/
+│   │       ├── bot-builder.tsx
+│   │       ├── workspace-wrapper.tsx
+│   │       ├── workspace.scss
+│   │       ├── toolbar/
+│   │       │   ├── toolbar.tsx
+│   │       │   ├── toolbar-button.tsx
+│   │       │   ├── toolbar-icon.tsx
+│   │       │   └── workspace-group.tsx
+│   │       ├── toolbox/
+│   │       │   ├── toolbox.tsx
+│   │       │   ├── toolbox-items.tsx
+│   │       │   ├── toolbox.scss
+│   │       │   └── search-box/
+│   │       └── quick-strategy/
+│   │           ├── quick-strategy.tsx
+│   │           ├── form.tsx
+│   │           ├── config.ts
+│   │           ├── inputs/
+│   │           ├── selects/
+│   │           ├── parts/
+│   │           └── form-wrappers/
+│   ├── external/
+│   │   └── bot-skeleton/
+│   │       ├── index.js
+│   │       ├── examples/
+│   │       │   └── xml-examples/
+│   │       │       ├── money-management/
+│   │       │       ├── price-actions/
+│   │       │       ├── random/
+│   │       │       ├── risk-management/
+│   │       │       ├── tools/
+│   │       │       └── misc/
+│   │       ├── scratch/
+│   │       │   ├── dbot.js
+│   │       │   ├── dbot-store.js
+│   │       │   ├── blockly.js
+│   │       │   ├── blocks/
+│   │       │   │   ├── Binary/
+│   │       │   │   │   ├── Trade Definition/
+│   │       │   │   │   ├── Before Purchase/
+│   │       │   │   │   ├── During Purchase/
+│   │       │   │   │   ├── After Purchase/
+│   │       │   │   │   ├── Tick Analysis/
+│   │       │   │   │   ├── Indicators/
+│   │       │   │   │   └── Tools/
+│   │       │   │   ├── Advanced/
+│   │       │   │   │   ├── Functions/
+│   │       │   │   │   ├── List/
+│   │       │   │   │   ├── Loops/
+│   │       │   │   │   └── Variable/
+│   │       │   │   ├── Logic/
+│   │       │   │   ├── Math/
+│   │       │   │   └── Text/
+│   │       │   ├── hooks/
+│   │       │   │   ├── colours.js
+│   │       │   │   ├── workspace.js
+│   │       │   │   └── ...
+│   │       │   └── xml/
+│   │       │       └── main.xml
+│   │       ├── services/
+│   │       │   ├── api/
+│   │       │   └── tradeEngine/
+│   │       │       ├── Interface/
+│   │       │       ├── trade/
+│   │       │       └── utils/
+│   │       └── utils/
+│   ├── stores/
+│   │   └── blockly-store.ts
+│   ├── types/
+│   │   ├── blockly.types.ts
+│   │   └── dbot.types.ts
+│   └── xml/
+│       ├── strategy templates
+│       └── money-management templates
+├── brand.config.json
+├── package.json
+├── vercel.json
+└── README.md
 ```
 
-```env
-# Required: Deriv app id — drives OAuth login/sign-up and WebSocket connections.
-NEXT_PUBLIC_DERIV_APP_ID=your_app_id_here
+## DBot workspace layout
 
-# Optional: environment + affiliate attribution.
-NEXT_PUBLIC_DERIV_ENV=production
-NEXT_PUBLIC_DERIV_REFERRAL_LINK=your_referral_link_here
-
-# Optional: exact callback URL; if set, the serverless token endpoint enforces it.
-DERIV_OAUTH_REDIRECT_URI=https://your-domain.com
-
-# Optional: Google Drive integration (leave blank to disable).
-GD_CLIENT_ID=
-GD_APP_ID=
-GD_API_KEY=
+```text
+┌─────────────────────────────────────────────────────────────────────┐
+│                         DBot WORKSPACE                              │
+├──────────────────────┬──────────────────────────────────────────────┤
+│                      │  Workspace toolbar                           │
+│  BLOCK TOOLBOX       ├──────────────────────────────────────────────┤
+│                      │                                              │
+│  Trade Parameters    │  ┌────────────────────┐                      │
+│  Purchase Conditions│  │ Trade Parameters   │                      │
+│  Sell Conditions     │  └────────────────────┘                      │
+│  Restart Trading     │                                              │
+│  Conditions          │  ┌────────────────────┐                       │
+│  Analysis            │  │ Purchase Conditions│                      │
+│  Logic               │  └────────────────────┘                       │
+│  Math                │                                              │
+│  Text                │  ┌────────────────────┐                       │
+│  Lists               │  │ Sell Conditions    │                       │
+│  Variables           │  └────────────────────┘                       │
+│  Functions           │                                              │
+│                      │  ┌────────────────────────┐                   │
+│                      │  │ Restart Trading        │                   │
+│                      │  │ Conditions             │                   │
+│                      │  └────────────────────────┘                   │
+│                      │                                              │
+├──────────────────────┴──────────────────────────────────────────────┤
+│                    BOT EXECUTION / TRANSACTIONS                     │
+└─────────────────────────────────────────────────────────────────────┘
 ```
 
-| Variable | Description |
+## Strategy block sequence
+
+```text
+Trade Parameters
+       │
+       ▼
+Purchase Conditions  (before_purchase)
+       │
+       ▼
+Purchase / Contract
+       │
+       ├──────────────► Sell Conditions (during_purchase)
+       │
+       ▼
+After Purchase (after_purchase)
+       │
+       ▼
+Check Result / Read Details
+       │
+       ▼
+Restart Trading Conditions
+       │
+       ▼
+trade_again
+```
+
+## Blockly block groups
+
+| Group | Block area |
 |---|---|
-| `NEXT_PUBLIC_DERIV_APP_ID` | Deriv app id issued for your registered app. Drives OAuth login/sign-up and WebSocket connections. Without it, Log in / Sign up stay disabled. |
-| `NEXT_PUBLIC_DERIV_ENV` | `production` for live Deriv endpoints; `preview` (or `staging`) for staging. Read by both the bot's URL resolver and `@deriv/core` for OAuth. |
-| `NEXT_PUBLIC_DERIV_REFERRAL_LINK` | Affiliate referral link — forwarded to Deriv signup for attribution (optional). |
-| `DERIV_OAUTH_REDIRECT_URI` | Optional exact callback URL allowlist for the server-side token exchange. If omitted, the endpoint only accepts the current request origin. |
-| `GD_CLIENT_ID` / `GD_APP_ID` / `GD_API_KEY` | Google Drive integration credentials for saving/loading strategies (optional). |
+| Trade Parameters | Market, symbol, trade type, contract type, duration, stake, trade options, restart settings |
+| Purchase Conditions | Purchase decision, proposal and purchase flow |
+| Sell Conditions | Open-contract checks, sell-at-market and sell-price conditions |
+| Restart Trading Conditions | Result checks, trade-again and post-trade logic |
+| Analysis | Tick analysis, last digit, OHLC, candle and trend data |
+| Indicators | SMA, EMA, RSI, Bollinger Bands and MACD |
+| Tools | Balance, totals, notifications, time and utility blocks |
+| Logic | Conditions, comparisons, boolean operations |
+| Math | Numbers, arithmetic, random values and calculations |
+| Text | Text values and text operations |
+| Lists | List creation, access, sorting and modification |
+| Variables | Variable creation, get and set |
+| Functions | Procedure definitions and calls |
 
-> `NEXT_PUBLIC_DERIV_APP_ID`, `NEXT_PUBLIC_DERIV_ENV`, and referral settings are injected at **build time** via Rsbuild's `source.define`. Rebuild after changing them. Configure the same App ID in the Vercel project environment so the serverless function can validate it.
+## Main source responsibilities
 
-### OAuth callback and hosting
-
-This app uses Deriv's OAuth 2.0 Authorization Code + PKCE flow. The callback validates `state`, then posts the one-time code and original PKCE verifier to `/api/deriv/oauth/token`. That endpoint is a Vercel Node.js Function and exchanges the code server-side with Deriv. The access token is then used as a Bearer token for the new Deriv REST API and for requesting a one-time authenticated WebSocket URL.
-
-**The deployment must support the included Vercel Function.** A static-only host must provide an equivalent same-origin server endpoint; otherwise OAuth token exchange will fail. No refresh token is issued by Deriv for third-party OAuth apps. When the access token expires or Deriv returns 401, the app clears the stale account session and starts OAuth again.
-
-Set `NEXT_PUBLIC_DERIV_APP_ID` in the Vercel build/runtime environment to the new OAuth app ID from the Deriv Developers dashboard. Set `DERIV_OAUTH_REDIRECT_URI` to the exact registered callback URL (recommended). Register every production/staging/local callback URL in the Deriv app dashboard. Never put an API secret or user token in source control.
-
-## Branding (`brand.config.json`)
-
-The App Builder also writes branding into `brand.config.json`. Relevant `platform` keys:
-
-| Key | Description |
+| Path | Responsibility |
 |---|---|
-| `platform.name` | In-app display name (header, tab title, favicon). Set in App Builder Customise. Overridden by `NEXT_PUBLIC_DERIV_APP_NAME` when that env var is set. |
-| `platform.show_name` | `true` (default) shows the name next to the logo on desktop; `false` hides it |
-
-Tab title and favicon use `NEXT_PUBLIC_DERIV_APP_NAME` when set, otherwise `platform.name` (with a generic fallback), and are not blanked when `show_name` is false. OAuth/consent registration name is separate and is not written into these fields by App Builder.
-
-## Step 3: Local Development
-
-```bash
-npm install
-npm run dev
-```
-
-The Rsbuild-only dev server is available at `http://localhost:4003`. To test the
-OAuth callback locally, run the app through Vercel's local function runtime instead:
-`npx vercel dev --listen 4003`. This serves both the SPA and the
-`/api/deriv/oauth/token` function on the same origin. Register
-`http://localhost:4003` as a redirect URL in your Deriv OAuth app. (`npm install`
-and `npm run dev` also regenerate brand CSS — see Branding below.)
-
-## Step 4: Build for Production
-
-```bash
-npm run build
-```
-
-This produces a static build in the `dist/` directory (Rsbuild output — there is no
-`.next`/`out`). Serve the contents of `dist/` from any web server or static host.
-SmartCharts engine assets are copied into `dist/js/smartcharts/` during the build.
-
-## Google Drive integration (optional)
-
-Saving/loading strategies to Google Drive stays disabled unless `GD_CLIENT_ID`,
-`GD_APP_ID`, and `GD_API_KEY` are all set. **If it's not set up in your host
-environment yet:**
-
-1. **Get the credentials** — follow Google's [Picker set-up guide](https://developers.google.com/workspace/drive/picker/guides/web-picker#set-up-environment):
-   enable the **Google Picker API** + **Drive API**, then create an **OAuth 2.0
-   Client ID** (Web application) and an **API key**. Use the project number as `GD_APP_ID`.
-2. **Authorize your domain** — add your deployed URL (e.g. `https://your-app.vercel.app`)
-   to the OAuth client's **Authorized JavaScript origins** (exact origin; no wildcards).
-3. **Set them in your host env — not in source** — add the three vars to your host
-   (Vercel → Settings → Environment Variables; Heroku → Settings → Config Vars).
-   Don't commit them to the repo.
-4. **Rebuild** — they're baked in at build time (`source.define`), so trigger a new build/deploy.
-
-> Deploying via Deriv App Builder? Open your app in **Edit** mode and enter these
-> three values — App Builder injects them into your host environment for you
-> (never into the app source).
-
-## Branding & White-labeling
-
-Branding (logo, primary color, fonts, app name) is driven by **`brand.config.json`**,
-not Next.js config:
-
-- **Colors / fonts / app name** — edit `brand.config.json`, then run
-  `npm run generate:brand-css` to bake the values into the theme CSS variables. This
-  runs automatically on `npm install`, `npm run dev`, and `npm run build`.
-- **Logo** — drop a `public/logo.<png|jpg|jpeg|webp>` to set the header logo; it is also
-  used as the favicon. Without it, a letter badge (the app name's first letter) is shown.
-- **Theme** — a light/dark toggle lives in the header; the chart re-themes with it.
-
-When assembled by the App Builder, these are configured for you (logo upload, color,
-font, and app name are injected at deploy time).
+| `src/pages/bot-builder/` | DBot page, workspace wrapper, toolbox, toolbar and Quick Strategy UI |
+| `src/external/bot-skeleton/scratch/dbot.js` | DBot workspace initialization and lifecycle |
+| `src/external/bot-skeleton/scratch/blockly.js` | Blockly configuration and block integration |
+| `src/external/bot-skeleton/scratch/blocks/` | Trading, analysis, indicator and standard Blockly blocks |
+| `src/external/bot-skeleton/scratch/hooks/` | Blockly workspace, renderer and colour hooks |
+| `src/external/bot-skeleton/scratch/xml/main.xml` | Default DBot workspace XML |
+| `src/external/bot-skeleton/services/api/` | Deriv market data and API services |
+| `src/external/bot-skeleton/services/tradeEngine/` | Proposals, purchases, open contracts, selling and trade state |
+| `src/external/bot-skeleton/examples/xml-examples/` | Example DBot strategies |
+| `src/stores/blockly-store.ts` | Blockly application state |
+| `src/types/blockly.types.ts`, `src/types/dbot.types.ts` | Blockly and DBot type definitions |
+| `src/xml/` | Strategy XML templates |
+| `api/deriv/oauth/token.ts` | Server-side Deriv OAuth token exchange |
