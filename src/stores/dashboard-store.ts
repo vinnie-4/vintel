@@ -60,6 +60,7 @@ export interface IDashboardStore {
     strategy_save_type: string;
     toast_message: string;
     is_chart_modal_visible: boolean;
+    is_chart_modal_showing_last_digit_stats: boolean;
     is_trading_view_modal_visible: boolean;
     setPreviewOnPopup: (is_preview_on_popup: boolean) => void;
 }
@@ -120,6 +121,7 @@ export default class DashboardStore implements IDashboardStore {
             setStrategySaveType: action.bound,
             setShowMobileTourDialog: action.bound,
             is_chart_modal_visible: observable,
+            is_chart_modal_showing_last_digit_stats: observable,
             is_trading_view_modal_visible: observable,
             bot_builder_symbol: observable,
         });
@@ -205,6 +207,7 @@ export default class DashboardStore implements IDashboardStore {
     quick_strategy_tab_content = quick_strategy_content;
     filtered_tab_list = [];
     is_chart_modal_visible = false;
+    is_chart_modal_showing_last_digit_stats = false;
     is_trading_view_modal_visible = false;
     faq_title = '';
 
@@ -289,8 +292,10 @@ export default class DashboardStore implements IDashboardStore {
         botNotification(notification_message()[toast_message]);
     };
 
-    setChartModalVisibility = () => {
-        this.is_chart_modal_visible = !this.is_chart_modal_visible;
+    setChartModalVisibility = (show_last_digit_stats = false) => {
+        const should_open = !this.is_chart_modal_visible;
+        this.is_chart_modal_visible = should_open;
+        this.is_chart_modal_showing_last_digit_stats = should_open && show_last_digit_stats;
     };
 
     setTradingViewModalVisibility = () => {

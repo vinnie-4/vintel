@@ -14,7 +14,6 @@ import {
     LabelPairedObjectsAlignLeftMdRegularIcon,
 } from '@deriv/quill-icons/LabelPaired';
 import { localize } from '@deriv-com/translations';
-import { useDevice } from '@deriv-com/ui';
 /* [AI] - Analytics event tracking removed - see migrate-docs/MONITORING_PACKAGES.md for re-implementation guide */
 /* [/AI] */
 import ToolbarIcon from './toolbar-icon';
@@ -25,7 +24,6 @@ const WorkspaceGroup = observer(() => {
     const { has_redo_stack, has_undo_stack, onResetClick, onSortClick, onUndoClick, onZoomInOutClick } = toolbar;
     const { toggleSaveModal } = save_modal;
     const { toggleLoadModal } = load_modal;
-    const { isDesktop } = useDevice();
 
     return (
         <div className='toolbar__wrapper'>
@@ -87,8 +85,37 @@ const WorkspaceGroup = observer(() => {
                         </span>
                     }
                 />
-                {isDesktop && (
-                    <>
+                <ToolbarIcon
+                    popover_message={localize('Last Digit Analysis')}
+                    icon={
+                        <span
+                            className='toolbar__icon'
+                            id='db-toolbar__last-digit-analysis-button'
+                            data-testid='dt_toolbar_last_digit_analysis_button'
+                            aria-label={localize('Last Digit Analysis')}
+                            onClick={() => setChartModalVisibility(true)}
+                        >
+                            <span
+                                style={{
+                                    width: '2rem',
+                                    height: '2rem',
+                                    display: 'inline-flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    border: '1.5px solid currentColor',
+                                    borderRadius: '50%',
+                                    fontSize: '0.85rem',
+                                    fontWeight: 700,
+                                    letterSpacing: '-0.06em',
+                                    lineHeight: 1,
+                                }}
+                            >
+                                0–9
+                            </span>
+                        </span>
+                    }
+                />
+                <>
                         <div className='vertical-divider' />
                         <ToolbarIcon
                             popover_message={localize('Charts')}
@@ -114,8 +141,7 @@ const WorkspaceGroup = observer(() => {
                                 </span>
                             }
                         />
-                    </>
-                )}
+                </>
                 <div className='vertical-divider' />
                 <ToolbarIcon
                     popover_message={localize('Undo')}

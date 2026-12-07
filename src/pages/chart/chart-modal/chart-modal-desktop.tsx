@@ -7,7 +7,7 @@ import ChartWrapper from '../chart-wrapper';
 
 const ChartModalDesktop = observer(() => {
     const { dashboard } = useStore();
-    const { is_chart_modal_visible, setChartModalVisibility } = dashboard;
+    const { is_chart_modal_visible, is_chart_modal_showing_last_digit_stats, setChartModalVisibility } = dashboard;
 
     return (
         <React.Fragment>
@@ -23,7 +23,7 @@ const ChartModalDesktop = observer(() => {
                     enableResizing
                 >
                     <div className='chart-modal-dialog' data-testid='chart-modal-dialog'>
-                        <ChartWrapper show_digits_stats={false} />
+                        <ChartWrapper show_digits_stats={is_chart_modal_showing_last_digit_stats} />
                     </div>
                 </DraggableResizeWrapper>
             )}

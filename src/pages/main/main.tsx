@@ -462,9 +462,9 @@ const AppWrapper = observer(() => {
                     <RunStrategy />
                     <RunPanel />
                 </div>
-                <ChartModal />
-                <TradingViewModal />
             </DesktopWrapper>
+            <ChartModal />
+            <TradingViewModal />
             <MobileWrapper>{!is_open && <RunPanel />}</MobileWrapper>
             <Dialog
                 cancel_button_text={cancel_button_text || localize('Cancel')}
