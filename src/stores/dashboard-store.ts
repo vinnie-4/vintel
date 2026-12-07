@@ -293,13 +293,19 @@ export default class DashboardStore implements IDashboardStore {
     };
 
     setChartModalVisibility = (show_last_digit_stats = false) => {
-        const should_open = !this.is_chart_modal_visible;
+        const should_open = show_last_digit_stats || !this.is_chart_modal_visible;
         this.is_chart_modal_visible = should_open;
         this.is_chart_modal_showing_last_digit_stats = should_open && show_last_digit_stats;
+        if (should_open) this.is_trading_view_modal_visible = false;
     };
 
     setTradingViewModalVisibility = () => {
-        this.is_trading_view_modal_visible = !this.is_trading_view_modal_visible;
+        const should_open = !this.is_trading_view_modal_visible;
+        this.is_trading_view_modal_visible = should_open;
+        if (should_open) {
+            this.is_chart_modal_visible = false;
+            this.is_chart_modal_showing_last_digit_stats = false;
+        }
     };
 
     setIsFileSupported = (is_file_supported: boolean) => {

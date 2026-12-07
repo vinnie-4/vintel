@@ -54,6 +54,14 @@ const ChartModalMobile = observer(() => {
 
 export const ChartModal = observer(() => {
     const { isDesktop } = useDevice();
+    const { dashboard, chart_store } = useStore();
+    const { is_chart_modal_visible } = dashboard;
+    const { updateSymbol } = chart_store;
+
+    useEffect(() => {
+        if (is_chart_modal_visible) updateSymbol();
+    }, [is_chart_modal_visible, updateSymbol]);
+
     return (
         <Suspense fallback={<Loader />}>
             {isDesktop ? <ChartModalDesktop /> : <ChartModalMobile />}
